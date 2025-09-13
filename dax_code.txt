@@ -1,0 +1,14 @@
+preference_purchases = 
+VAR Web = 'marketing_campaign'[NumWebPurchases]
+VAR Cata = 'marketing_campaign'[NumCatalogPurchases]
+VAR Store = 'marketing_campaign'[NumStorePurchases]
+VAR MaxValue = MAX(Web, MAX(Cata, Store)) 
+
+RETURN
+    SWITCH(
+        TRUE(),
+        MaxValue = Web, "NumWebPurchases",
+        MaxValue = Cata, "NumCatalogPurchases",
+        MaxValue = Store, "NumStorePurchases",
+        "No Preference"
+    )
